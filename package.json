@@ -1,0 +1,25 @@
+{
+  "name": "cadastro-usuarios-node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nailtonsdelima/cadastro-usuarios-node.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/nailtonsdelima/cadastro-usuarios-node/issues"
+  },
+  "homepage": "https://github.com/nailtonsdelima/cadastro-usuarios-node#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.8.1"
+  }
+}
