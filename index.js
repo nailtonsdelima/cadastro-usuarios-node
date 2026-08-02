@@ -1,8 +1,10 @@
 import express from 'express'
 import mongoose from 'mongoose'
+import cors from 'cors'
 
 const app = express()
 app.use(express.json())
+app.use(cors())
 
 mongoose.connect('mongodb+srv://nailtonsdelima:EfCIJpxqPDOz961k@cluster0.2mnncuy.mongodb.net/Usuarios?appName=Cluster0')
 .then( () => console.log("Conecatado ao banco de dados mongo") )
