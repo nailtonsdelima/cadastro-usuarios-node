@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import express from 'express'
 import mongoose from 'mongoose'
 import cors from 'cors'
@@ -6,7 +7,11 @@ const app = express()
 app.use(express.json())
 app.use(cors())
 
-mongoose.connect('mongodb+srv://nailtonsdelima:EfCIJpxqPDOz961k@cluster0.2mnncuy.mongodb.net/Usuarios?appName=Cluster0')
+if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI não foi definida')
+}
+
+mongoose.connect(process.env.MONGODB_URI)
 .then( () => console.log("Conecatado ao banco de dados mongo") )
 .catch( (error) => console.log("Erro ao se conectar ao banco de dados mongo" + error) )
 
@@ -32,13 +37,55 @@ app.post('/usuarios', async (req, res) => {
 })
 
 // Editar usuarios
-app.put('/usuarios', (res, req) => {
+// app.put('/usuarios/:id', (req, res) => {
+//     const editarUsuario = await Usuario.findByIdAndUpdate($id, {$set: req.body})
+//     res.json(editarUsuario)
+// })
+app.put('/usuarios/:id', async (req, res) => {
+    try {
+        const editarUsuario = await Usuario.findByIdAndUpdate(
+            req.params.id,
+            { $set: req.body },
+            { new: true }
+        )
 
+        if (!editarUsuario) {
+            return res.status(404).json({
+                mensagem: 'Usuário não encontrado'
+            })
+        }
+
+        res.json(editarUsuario)
+
+    } catch (error) {
+        res.status(500).json({
+            erro: 'Erro ao editar usuário',
+            mensagem: error.message
+        })
+    }
 })
 
 // Deletar usuarios
-app.delete('usuarios/:id', (res, req) => {
+app.delete('/usuarios/:id', async (req, res) => {
+    try {
+        const usuario = await Usuario.findByIdAndDelete(req.params.id)
 
+        if (!usuario) {
+            return res.status(404).json({
+                mensagem: 'Usuário não encontrado'
+            })
+        }
+
+        res.json({
+            mensagem: 'Usuário excluído com sucesso'
+        })
+
+    } catch (error) {
+        res.status(500).json({
+            erro: 'Erro ao excluir usuário',
+            mensagem: error.message
+        })
+    }
 })
 
 app.listen(3000, () => {
